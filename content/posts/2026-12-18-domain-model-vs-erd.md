@@ -70,9 +70,11 @@ confusion usually comes from two places.
 
 First, the word **entity** carries four different meanings across software
 design. In an ERD, an entity is a category of stored data such as `Order`. In
-Domain-Driven Design, an entity is an object tracked by identity as its state
-changes. In Clean Architecture, an entity holds core business rules. In an ORM
-framework, an `@Entity` class maps directly to a database table. When teams
+Domain-Driven Design, an entity is an object defined by its identity rather
+than its attributes: an order stays the same order as lines are added, and two
+orders with identical contents are still two orders. In Clean Architecture, an
+entity holds core business rules. In an ORM framework, an `@Entity` class maps
+directly to a database table. When teams
 place ORM-annotated classes inside the domain core, table structure quietly
 becomes the domain model.
 
