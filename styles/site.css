@@ -479,6 +479,171 @@ article > pre {
 
 
 /* ---------------------------------------------------------------------------
+   Long-form structure: a part label, a sidebar, numbered steps, a checklist.
+
+   First used by "Domain model vs. ERD", which pairs an explanation with a
+   how-to guide in one post. Each is written as plain HTML in the post.
+   --------------------------------------------------------------------------- */
+
+/* A post's opening summary, set a little larger and quieter than the prose. */
+.lede { font-size: 1.05rem; color: var(--muted); }
+
+/* "Part 1", "Part 2: How-to guide". Pulled down onto the heading it labels. */
+.part-label { font-size: 0.85rem; color: var(--meta); margin: 2.5rem 0 -1.5rem; }
+
+/* A sidebar: a definition a reader may already know and can skip. Drawn the
+   same as a blockquote, so callouts on the site have one look. */
+aside {
+  margin: 1.5rem 0;
+  padding: 0.1rem 1rem;
+  border-left: 3px solid var(--quote-rule);
+  background: var(--quote-bg);
+}
+
+/* A list whose items carry their own labels, such as R1 to R5. */
+.plain-list { list-style: none; padding: 0; }
+.plain-list li { margin-bottom: 0.4rem; }
+
+/* Steps of a how-to. Each step is an h3 with class "step"; the number is
+   drawn as a red disc so it can match numbered markers in a diagram. The
+   counter starts at the article, so a post has one run of steps. */
+article { counter-reset: step; }
+h3.step { display: flex; gap: 0.6rem; align-items: baseline; padding-top: 1rem; border-top: 1px solid var(--rule); }
+h3.step::before {
+  counter-increment: step;
+  content: counter(step);
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 1.4rem;
+  height: 1.4rem;
+  border-radius: 50%;
+  background: var(--bad);
+  color: var(--inv);
+  font: 700 0.75rem/1 "JetBrains Mono", ui-monospace, monospace;
+  transform: translateY(-0.1rem);
+}
+
+/* A checklist to read, not to tick: each item gets an empty box. */
+.checklist { list-style: none; padding: 0; }
+.checklist li { position: relative; padding-left: 1.8rem; margin-bottom: 0.6rem; }
+.checklist li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.35em;
+  width: 0.9rem;
+  height: 0.9rem;
+  border: 1.5px solid var(--link);
+  border-radius: 3px;
+}
+
+/* A table that wants more room than the prose column, stepping out the same
+   way pictures do. */
+.wide {
+  margin: 1.5rem 0 1.5rem 50%;
+  transform: translateX(-50%);
+  width: min(44rem, calc(100vw - 2rem));
+  overflow-x: auto;
+}
+.wide table { width: 100%; font-size: 0.85rem; line-height: 1.5; }
+.wide th { font-size: 0.8rem; color: var(--muted); }
+.wide code { font-size: 0.75rem; }
+
+
+/* ---------------------------------------------------------------------------
+   Diagrams.
+
+   The diagrams shortcode puts an SVG from diagrams/ into the page inline,
+   and everything it draws takes its colour and font from here. That is the
+   point of inlining: the same drawing follows the reader's light or dark
+   scheme, and is set in the site's own two faces, with nothing to download.
+
+   The SVG files therefore carry class names, not colours. Opened on their
+   own they draw black on white; that is expected.
+
+   The vocabulary, for drawing a new one:
+     text     .m mono  .sm small  .b bold  .lbl a zone's label
+              colour: .dom .adp .vo .bad .mut .inv (on a filled header)
+     shapes   .box, plus .dom-box .adp-box .vo-box .bad-box .mut-box
+              .zone, plus .dom-zone .adp-zone   (a region, lightly tinted)
+              .fill-dom .fill-adp .fill-bad .fill-ink .fill-mut (solid fill)
+              .thick a heavier outline
+     lines    .ln, plus .dom-ln .adp-ln .vo-ln .bad-ln .mut-ln, .dash .dot
+     markers  <g class="mk"><circle/><text/></g>, a numbered red disc
+     rows     .gone strikes a row out
+
+   The four meanings: dom (the link blue) is the domain model, adp (brown)
+   is a persistence adapter or storage, vo (green) is a value object, bad
+   (red) is something wrong. Every value is a light/dark pair, as in the
+   palette at the top.
+   --------------------------------------------------------------------------- */
+:root {
+  --dom: var(--link);
+  --adp: #9a5518;
+  --adp: light-dark(#9a5518, #c8a27c);
+  --vo:  #3f6b3a;
+  --vo:  light-dark(#3f6b3a, #8a9a7b);
+  --bad: #a8322d;
+  --bad: light-dark(#a8322d, #c4746e);
+  /* text on a filled header or marker */
+  --inv: #ffffff;
+  --inv: light-dark(#ffffff, #181616);
+}
+
+/* Diagrams step out of the prose column like pictures. Below about 620px a
+   diagram would be too small to read, so it keeps its size and scrolls
+   sideways instead. */
+.fig {
+  margin: 1.5rem 0 1.5rem 50%;
+  transform: translateX(-50%);
+  width: min(44rem, calc(100vw - 2rem));
+}
+.fig .scroll { overflow-x: auto; }
+.fig svg { display: block; width: 100%; min-width: 620px; height: auto; }
+.fig figcaption { font-size: 0.8rem; color: var(--meta); text-align: center; margin-top: 0.5rem; padding: 0 1rem; }
+.fig figcaption code { font-size: 0.75rem; }
+
+.fig text { fill: var(--fg); font-family: "Charis SIL", Georgia, serif; font-size: 13px; }
+.fig .m, .fig .m text { font-family: "JetBrains Mono", ui-monospace, Menlo, monospace; }
+.fig .sm, .fig .sm text { font-size: 11.5px; }
+.fig .b, .fig .b text { font-weight: 700; }
+.fig .lbl { font-size: 12px; font-weight: 700; }
+.fig .dom, .fig .dom text { fill: var(--dom); }
+.fig .adp { fill: var(--adp); }
+.fig .vo { fill: var(--vo); }
+.fig .bad, .fig .bad text { fill: var(--bad); }
+.fig .mut, .fig .mut text { fill: var(--meta); }
+.fig .inv { fill: var(--inv); }
+.fig .gone { text-decoration: line-through; }
+.fig .fill-ink { fill: var(--fg); }
+.fig .fill-dom { fill: var(--dom); }
+.fig .fill-adp { fill: var(--adp); }
+.fig .fill-bad { fill: var(--bad); }
+.fig .fill-mut { fill: var(--meta); }
+.fig .zone { fill: none; stroke: var(--rule); stroke-width: 1.5; }
+.fig .dom-zone { fill: color-mix(in srgb, var(--dom) 6%, transparent); stroke: var(--dom); }
+.fig .adp-zone { fill: color-mix(in srgb, var(--adp) 7%, transparent); stroke: var(--adp); }
+.fig .box { fill: var(--bg); stroke: var(--meta); stroke-width: 1.2; }
+.fig .dom-box { stroke: var(--dom); }
+.fig .adp-box { stroke: var(--adp); }
+.fig .vo-box { stroke: var(--vo); }
+.fig .bad-box { stroke: var(--bad); fill: color-mix(in srgb, var(--bad) 5%, var(--bg)); }
+.fig .mut-box { stroke: var(--meta); }
+.fig .thick { stroke-width: 2; }
+.fig .ln { stroke: var(--fg); stroke-width: 1.4; fill: none; }
+.fig .dom-ln { stroke: var(--dom); }
+.fig .adp-ln { stroke: var(--adp); }
+.fig .vo-ln { stroke: var(--vo); }
+.fig .bad-ln { stroke: var(--bad); }
+.fig .mut-ln { stroke: var(--meta); }
+.fig .dash { stroke-dasharray: 5 4; }
+.fig .dot { stroke-dasharray: 2 3; }
+.fig .mk circle { fill: var(--bad); }
+.fig .mk text { fill: var(--inv); font-size: 11px; font-weight: 700; text-anchor: middle; font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+
+/* ---------------------------------------------------------------------------
    The resume.
 
    AsciiDoctor renders resume/*.adoc into its own standalone page, outside

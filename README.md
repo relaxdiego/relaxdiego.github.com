@@ -39,9 +39,10 @@ from a phone on the same network.
 ```
 content/posts/   one file per post, named YYYY-MM-DD-slug.md
 content/_index.md  the homepage
-layouts/         the four templates and one shortcode the site uses
+layouts/         the four templates and two shortcodes the site uses
 static/          images, favicons, the CA certificate page — copied as-is
 snippets/        real code used by posts, with its tests beside it
+diagrams/        SVG diagrams used by posts, drawn in the site's colours
 resume/          the resume, in AsciiDoc
 drafts/          unfinished posts; Hugo never sees this directory
 ```
@@ -85,6 +86,35 @@ exercises it, and the post pulls it in:
 ```
 
 The post and the working code can then never drift apart.
+
+### Diagrams in a post
+
+A diagram is an SVG file in `diagrams/`, one folder per post, pulled into the
+page inline with its caption:
+
+```
+{{< diagram file="domain-model-vs-erd/03-hexagonal-layers.svg" id="figure-3" >}}
+**Figure 3.** The caption, in Markdown.
+{{< /diagram >}}
+```
+
+The SVG carries class names rather than colours, and the "Diagrams" section of
+`styles/site.css` turns them into the site's palette, so a diagram follows the
+reader's light or dark scheme. That section lists the classes. Opened on its
+own, a diagram file draws in black and white; that is expected.
+
+To check a diagram by eye, render it the way the site does:
+
+```
+python3 diagrams/preview.py /tmp/preview diagrams/domain-model-vs-erd/*.svg
+```
+
+Hugo does not watch `diagrams/`, so restart `make dev` after editing one.
+
+### Marking AI assistance
+
+Add `ai_assisted: true` to a post's front matter and its date line reads
+"Written with the assistance of AI".
 
 ## Deploying
 

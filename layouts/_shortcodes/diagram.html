@@ -1,0 +1,23 @@
+{{- /* Put a diagram from diagrams/ into the page as inline SVG, with the
+       shortcode's inner text as its caption:
+
+         {{< diagram file="domain-model-vs-erd/03-hexagonal-layers.svg" id="figure-3" >}}
+         **Figure 3.** In Hexagonal Architecture, ...
+         {{< /diagram >}}
+
+       Inline rather than <img>, because an SVG loaded as an image cannot see
+       the page's stylesheet: the diagrams draw every colour and font from
+       site.css (see "Diagrams" there), which is what lets them follow the
+       reader's light or dark scheme. The SVG files are the source; edit them,
+       not the built page. */ -}}
+{{- $path := printf "diagrams/%s" (.Get "file") -}}
+{{- with (readFile $path) -}}
+<figure class="fig"{{ with $.Get "id" }} id="{{ . }}"{{ end }}>
+<div class="scroll">{{ . | safeHTML }}</div>
+{{- with $.Inner }}
+<figcaption>{{ $.Page.RenderString (trim . "\n ") }}</figcaption>
+{{- end }}
+</figure>
+{{- else -}}
+  {{- errorf "diagram %q not found (called from %s)" $path $.Position -}}
+{{- end -}}

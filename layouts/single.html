@@ -6,7 +6,10 @@
 
 <article>
   <h1>{{ .Title }}</h1>
-  <p class="meta">{{ .Date.Format "Jan 2, 2006" }}</p>
+  {{- /* A post written with an AI assistant says so here, beside the date,
+         where a reader looks for who wrote a piece and how. Set
+         `ai_assisted: true` in its front matter. */}}
+  <p class="meta">{{ .Date.Format "Jan 2, 2006" }}{{ if .Params.ai_assisted }} · Written with the assistance of AI{{ end }}</p>
   {{ .Content }}
 </article>
 
