@@ -150,6 +150,10 @@ Once the rules are clear, the structure of the domain model follows directly
 from them. Every boundary in Figure 6 exists to protect one or more invariants
 from [R1](#r1) through [R5](#r5).
 
+{{< diagram file="domain-model-vs-erd/06-order-aggregate.svg" id="figure-6" >}}
+**Figure 6.** The `Order` domain model implements [R1](#r1) through [R5](#r5). Primary keys, foreign keys, and SQL column types do not appear here.
+{{< /diagram >}}
+
 **Aggregates define consistency boundaries.** An **aggregate** is a cluster of
 objects that changes together in one transaction. `Order` and `OrderLine`
 belong inside the same aggregate because [R1](#r1) and [R3](#r3) require checking the
@@ -170,10 +174,6 @@ a customer's email or a product's catalog price does not require updating an
 existing order in the same transaction. Therefore, `Order` holds only a typed
 `CustomerId`, and `OrderLine` holds a `ProductId` along with the agreed
 `unit_price` at the time the line was added.
-
-{{< diagram file="domain-model-vs-erd/06-order-aggregate.svg" id="figure-6" >}}
-**Figure 6.** The `Order` domain model implements [R1](#r1) through [R5](#r5). Primary keys, foreign keys, and SQL column types do not appear here.
-{{< /diagram >}}
 
 ## Why the physical ERD looks different
 
