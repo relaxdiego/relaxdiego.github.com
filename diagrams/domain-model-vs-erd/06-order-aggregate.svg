@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" role="img" aria-label="The Order aggregate: Order, the aggregate root, owns zero or more OrderLine entities and the value objects Address, OrderStatus, Quantity and Money, all inside one dashed boundary that enforces R1 to R5. Customer and Product sit outside in other contexts, referenced by CustomerId and ProductId.">
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-dom"/></marker>
+    <marker id="a3g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-mut"/></marker>
+    <marker id="dia" viewBox="0 0 14 10" refX="1" refY="5" markerWidth="12" markerHeight="8" orient="auto"><path d="M0,5 L7,0 L14,5 L7,10 z" class="fill-dom"/></marker>
+  </defs>
+  <rect x="10" y="22" width="555" height="318" rx="6" class="zone dom-zone dash"/>
+  <rect x="24" y="12" width="376" height="22" rx="3" class="fill-dom"/>
+  <text x="212" y="27" text-anchor="middle" class="m sm inv">Order aggregate · enforces R1–R5 in one transaction</text>
+  <!-- Order -->
+  <rect x="28" y="50" width="282" height="200" rx="4" class="box dom-box thick"/>
+  <rect x="28" y="50" width="282" height="26" rx="4" class="fill-dom"/>
+  <text x="169" y="68" text-anchor="middle" class="b inv">Order «aggregate root»</text>
+  <g class="m sm">
+    <text x="40" y="96">orderId: OrderId</text>
+    <text x="40" y="112">customerId: CustomerId</text>
+    <text x="40" y="128">status: OrderStatus</text>
+    <text x="40" y="144">currency: Currency</text>
+    <text x="40" y="160">shippingAddress: Address</text>
+  </g>
+  <line x1="28" y1="172" x2="310" y2="172" class="ln dom-ln"/>
+  <g class="m sm dom">
+    <text x="40" y="190">+ Create(orderId, customerId, …)</text>
+    <text x="40" y="206">+ AddLine(productId, quantity, …)</text>
+    <text x="40" y="222">+ RemoveLine(lineId)  + Place()</text>
+    <text x="40" y="238">+ Cancel()  + Total()</text>
+  </g>
+  <!-- OrderLine -->
+  <rect x="370" y="50" width="180" height="124" rx="4" class="box dom-box"/>
+  <text x="460" y="68" text-anchor="middle" class="b">OrderLine «entity»</text>
+  <line x1="370" y1="76" x2="550" y2="76" class="ln dom-ln"/>
+  <g class="m sm">
+    <text x="382" y="94">lineId: LineId</text>
+    <text x="382" y="110">productId: ProductId</text>
+    <text x="382" y="126">quantity: Quantity</text>
+    <text x="382" y="142">unitPrice: Money</text>
+  </g>
+  <line x1="370" y1="150" x2="550" y2="150" class="ln dom-ln"/>
+  <text x="382" y="166" class="m sm dom">+ LineTotal(): Money</text>
+  <line x1="311" y1="112" x2="368" y2="112" class="ln dom-ln" marker-start="url(#dia)" marker-end="url(#a3)"/>
+  <text x="340" y="104" text-anchor="middle" class="m sm dom">0..*</text>
+  <!-- value objects -->
+  <rect x="370" y="196" width="180" height="48" rx="4" class="box vo-box"/>
+  <text x="382" y="215" class="m sm vo">«VO» Money (immutable)</text>
+  <text x="382" y="233" class="m sm">amount, currency</text>
+  <line x1="460" y1="174" x2="460" y2="196" class="ln vo-ln dot"/>
+  <rect x="28" y="272" width="252" height="52" rx="4" class="box vo-box"/>
+  <text x="40" y="292" class="m sm vo">«VO» Address (immutable, no ID)</text>
+  <text x="40" y="311" class="m sm">street, city, postalCode, country</text>
+  <line x1="154" y1="250" x2="154" y2="272" class="ln vo-ln dot"/>
+  <rect x="298" y="272" width="252" height="52" rx="4" class="box vo-box"/>
+  <text x="310" y="292" class="m sm vo">«VO» OrderStatus | «VO» Quantity</text>
+  <text x="310" y="311" class="m sm">Draft, Placed, Cancelled | int &gt; 0</text>
+  <line x1="300" y1="250" x2="330" y2="272" class="ln vo-ln dot"/>
+  <!-- other contexts -->
+  <text x="670" y="48" text-anchor="middle" class="lbl mut">Other contexts</text>
+  <rect x="595" y="60" width="150" height="66" rx="4" class="box dash mut-box"/>
+  <text x="670" y="80" text-anchor="middle" class="b">Customer</text>
+  <text x="670" y="97" text-anchor="middle" class="sm">Customers context</text>
+  <text x="670" y="115" text-anchor="middle" class="m sm">by CustomerId</text>
+  <rect x="595" y="146" width="150" height="66" rx="4" class="box dash mut-box"/>
+  <text x="670" y="166" text-anchor="middle" class="b">Product</text>
+  <text x="670" y="183" text-anchor="middle" class="sm">Catalog context</text>
+  <text x="670" y="201" text-anchor="middle" class="m sm">by ProductId</text>
+  <polyline points="290,50 290,42 578,42 593,80" class="ln mut-ln dash" marker-end="url(#a3g)"/>
+  <line x1="550" y1="130" x2="593" y2="168" class="ln mut-ln dash" marker-end="url(#a3g)"/>
+</svg>

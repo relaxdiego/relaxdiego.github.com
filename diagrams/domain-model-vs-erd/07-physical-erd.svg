@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-label="Physical ERD: an orders table with id, customer_id, status, currency, four flattened ship_ address columns, total_amount, version and an index on customer; an order_lines table keyed by order_id and line_id with product_id, quantity and unit_amount. One order has zero or more lines. customer_id and product_id are soft references with no foreign key.">
+  <!-- left notes -->
+  <rect x="10" y="20" width="165" height="86" rx="6" class="zone dash mut-box"/>
+  <text x="92" y="42" text-anchor="middle" class="lbl mut">Soft references</text>
+  <text x="22" y="62" class="sm"><tspan class="m">customer_id</tspan> and</text>
+  <text x="22" y="78" class="sm"><tspan class="m">product_id</tspan> omit FKs</text>
+  <text x="22" y="94" class="sm">across contexts.</text>
+  <rect x="10" y="126" width="165" height="150" rx="6" class="zone adp-zone"/>
+  <text x="92" y="148" text-anchor="middle" class="lbl adp">Storage choices</text>
+  <g class="sm">
+    <text x="24" y="172">• Flattened address</text>
+    <text x="24" y="192">• Shared currency</text>
+    <text x="24" y="212">• Cached total</text>
+    <text x="24" y="232">• Lock version</text>
+    <text x="24" y="252">• Query index</text>
+  </g>
+  <!-- orders -->
+  <rect x="195" y="20" width="250" height="296" rx="4" class="box adp-box thick"/>
+  <rect x="195" y="20" width="250" height="28" rx="4" class="fill-adp"/>
+  <text x="320" y="39" text-anchor="middle" class="m b inv">orders</text>
+  <g class="m sm">
+    <text x="207" y="70" class="adp b">PK</text><text x="240" y="70" class="b">id</text><text x="433" y="70" text-anchor="end" class="mut">UUID</text>
+    <text x="240" y="88">customer_id</text><text x="433" y="88" text-anchor="end" class="mut">UUID</text>
+    <text x="240" y="106">status</text><text x="433" y="106" text-anchor="end" class="mut">VARCHAR(16)</text>
+    <text x="240" y="124">currency</text><text x="433" y="124" text-anchor="end" class="mut">CHAR(3)</text>
+    <text x="240" y="150">ship_street</text><text x="433" y="150" text-anchor="end" class="mut">VARCHAR(120)</text>
+    <text x="240" y="168">ship_city</text><text x="433" y="168" text-anchor="end" class="mut">VARCHAR(80)</text>
+    <text x="240" y="186">ship_postal</text><text x="433" y="186" text-anchor="end" class="mut">VARCHAR(20)</text>
+    <text x="240" y="204">ship_country</text><text x="433" y="204" text-anchor="end" class="mut">CHAR(2)</text>
+    <text x="240" y="230">total_amount</text><text x="433" y="230" text-anchor="end" class="mut">DECIMAL(14,2)</text>
+    <text x="240" y="248">version</text><text x="433" y="248" text-anchor="end" class="mut">INT</text>
+    <text x="207" y="302" class="adp">IDX idx_orders_customer</text>
+  </g>
+  <line x1="205" y1="134" x2="435" y2="134" class="ln adp-ln dot"/>
+  <line x1="205" y1="214" x2="435" y2="214" class="ln adp-ln dot"/>
+  <line x1="205" y1="262" x2="435" y2="262" class="ln adp-ln dot"/>
+  <!-- relationship: one orders to zero-or-many order_lines -->
+  <line x1="445" y1="66" x2="500" y2="66" class="ln adp-ln"/>
+  <line x1="455" y1="58" x2="455" y2="74" class="ln adp-ln"/>
+  <line x1="461" y1="58" x2="461" y2="74" class="ln adp-ln"/>
+  <circle cx="481" cy="66" r="5" class="box adp-ln"/>
+  <line x1="488" y1="66" x2="500" y2="58" class="ln adp-ln"/>
+  <line x1="488" y1="66" x2="500" y2="74" class="ln adp-ln"/>
+  <!-- order_lines -->
+  <rect x="500" y="20" width="250" height="160" rx="4" class="box adp-box thick"/>
+  <rect x="500" y="20" width="250" height="28" rx="4" class="fill-adp"/>
+  <text x="625" y="39" text-anchor="middle" class="m b inv">order_lines</text>
+  <g class="m sm">
+    <text x="512" y="70" class="adp b">PK,FK</text><text x="562" y="70" class="b">order_id</text><text x="738" y="70" text-anchor="end" class="mut">UUID</text>
+    <text x="512" y="88" class="adp b">PK</text><text x="562" y="88" class="b">line_id</text><text x="738" y="88" text-anchor="end" class="mut">INT</text>
+    <text x="562" y="106">product_id</text><text x="738" y="106" text-anchor="end" class="mut">UUID</text>
+    <text x="562" y="124">quantity</text><text x="738" y="124" text-anchor="end" class="mut">INT</text>
+    <text x="562" y="142">unit_amount</text><text x="738" y="142" text-anchor="end" class="mut">DECIMAL(12,2)</text>
+  </g>
+  <text x="625" y="167" text-anchor="middle" class="sm mut">currency stored once on orders</text>
+  <!-- why the FK is not enough -->
+  <rect x="500" y="200" width="250" height="76" rx="6" class="zone dom-zone"/>
+  <text x="512" y="222" class="lbl dom">Why the FK is not enough</text>
+  <text x="512" y="244" class="sm">The FK permits zero lines for drafts.</text>
+  <text x="512" y="262" class="sm"><tspan class="m">Order.Place()</tspan> enforces ≥ 1 line (R3).</text>
+</svg>

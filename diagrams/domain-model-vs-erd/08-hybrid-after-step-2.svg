@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 256" role="img" aria-label="Figure 8 after step 2: SQL types become value objects: OrderStatus, Money, and Quantity.">
+  <rect x="20" y="20" width="290" height="200" rx="4" class="box bad-box thick"/>
+  <rect x="20" y="20" width="290" height="28" rx="4" class="fill-bad"/>
+  <text x="165.0" y="39" text-anchor="middle" class="m b inv">Order</text>
+  <text x="32" y="66" class="m sm">orderId: OrderId</text>
+  <text x="32" y="84" class="m sm">customerId: CustomerId</text>
+  <text x="32" y="102" class="m sm dom b">status: OrderStatus</text>
+  <text x="32" y="120" class="m sm dom b">total: Money</text>
+  <text x="32" y="138" class="m sm bad">version: INT</text>
+  <line x1="20" y1="148" x2="310" y2="148" class="ln mut-ln"/>
+  <text x="32" y="166" class="m sm bad">+ SetStatus(s: string)</text>
+  <text x="32" y="184" class="m sm bad">+ SetTotal(n: decimal)</text>
+  <text x="32" y="202" class="m sm bad">+ SetLines(list)</text>
+  <rect x="370" y="20" width="200" height="100" rx="4" class="box bad-box"/>
+  <line x1="370" y1="48" x2="570" y2="48" class="ln mut-ln"/>
+  <text x="470.0" y="39" text-anchor="middle" class="m b">Address</text>
+  <text x="382" y="66" class="m sm bad">address_id PK: UUID</text>
+  <text x="382" y="84" class="m sm bad">order_id FK: UUID</text>
+  <text x="382" y="102" class="sm mut">street, city, postal…</text>
+  <line x1="310" y1="84" x2="370" y2="70" class="ln mut-ln"/>
+  <rect x="370" y="128" width="200" height="116" rx="4" class="box box"/>
+  <line x1="370" y1="156" x2="570" y2="156" class="ln mut-ln"/>
+  <text x="470.0" y="147" text-anchor="middle" class="m b">OrderLine</text>
+  <text x="382" y="174" class="m sm">lineId: LineId</text>
+  <text x="382" y="192" class="m sm dom b">quantity: Quantity</text>
+  <text x="382" y="210" class="m sm dom b">unitPrice: Money</text>
+  <text x="382" y="228" class="sm bad">No operations</text>
+  <line x1="310" y1="160" x2="370" y2="160" class="ln mut-ln"/>
+  <rect x="595" y="40" width="155" height="134" rx="4" class="box bad-box"/>
+  <line x1="595" y1="68" x2="750" y2="68" class="ln mut-ln"/>
+  <text x="672.5" y="59" text-anchor="middle" class="m sm b">Customer (pulled in)</text>
+  <text x="607" y="86" class="m sm bad">id PK: UUID</text>
+  <text x="607" y="104" class="m sm bad">email: VARCHAR(255)</text>
+  <text x="607" y="122" class="m sm bad">billing_tier: TEXT</text>
+  <text x="607" y="140" class="m sm bad">gateway_ref: TEXT</text>
+  <text x="607" y="158" class="sm bad">No aggregate boundary</text>
+  <polyline points="300,20 330,8 585,8 620,40" class="ln bad-ln dash"/>
+  <g class="mk"><circle cx="290" cy="134" r="9"/><text x="290" y="138">4</text></g>
+  <g class="mk"><circle cx="290" cy="180" r="9"/><text x="290" y="184">6</text></g>
+  <g class="mk"><circle cx="566" cy="24" r="9"/><text x="566" y="28">3</text></g>
+  <g class="mk"><circle cx="746" cy="44" r="9"/><text x="746" y="48">5</text></g>
+</svg>
