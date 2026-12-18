@@ -12,31 +12,31 @@
   <rect x="28" y="50" width="282" height="26" rx="4" class="fill-dom"/>
   <text x="169" y="68" text-anchor="middle" class="b inv">Order «aggregate root»</text>
   <g class="m sm">
-    <text x="40" y="96">orderId: OrderId</text>
-    <text x="40" y="112">customerId: CustomerId</text>
+    <text x="40" y="96">order_id: OrderId</text>
+    <text x="40" y="112">customer_id: CustomerId</text>
     <text x="40" y="128">status: OrderStatus</text>
     <text x="40" y="144">currency: Currency</text>
-    <text x="40" y="160">shippingAddress: Address</text>
+    <text x="40" y="160">shipping_address: Address</text>
   </g>
   <line x1="28" y1="172" x2="310" y2="172" class="ln dom-ln"/>
   <g class="m sm dom">
-    <text x="40" y="190">+ Create(orderId, customerId, …)</text>
-    <text x="40" y="206">+ AddLine(productId, quantity, …)</text>
-    <text x="40" y="222">+ RemoveLine(lineId)  + Place()</text>
-    <text x="40" y="238">+ Cancel()  + Total()</text>
+    <text x="40" y="190">+ create(order_id, customer_id, …)</text>
+    <text x="40" y="206">+ add_line(product_id, quantity, …)</text>
+    <text x="40" y="222">+ remove_line(line_id)  + place()</text>
+    <text x="40" y="238">+ cancel()  + total()</text>
   </g>
   <!-- OrderLine -->
   <rect x="370" y="50" width="180" height="124" rx="4" class="box dom-box"/>
   <text x="460" y="68" text-anchor="middle" class="b">OrderLine «entity»</text>
   <line x1="370" y1="76" x2="550" y2="76" class="ln dom-ln"/>
   <g class="m sm">
-    <text x="382" y="94">lineId: LineId</text>
-    <text x="382" y="110">productId: ProductId</text>
+    <text x="382" y="94">line_id: LineId</text>
+    <text x="382" y="110">product_id: ProductId</text>
     <text x="382" y="126">quantity: Quantity</text>
-    <text x="382" y="142">unitPrice: Money</text>
+    <text x="382" y="142">unit_price: Money</text>
   </g>
   <line x1="370" y1="150" x2="550" y2="150" class="ln dom-ln"/>
-  <text x="382" y="166" class="m sm dom">+ LineTotal(): Money</text>
+  <text x="382" y="166" class="m sm dom">+ line_total(): Money</text>
   <line x1="311" y1="112" x2="368" y2="112" class="ln dom-ln" marker-start="url(#dia)" marker-end="url(#a3)"/>
   <text x="340" y="104" text-anchor="middle" class="m sm dom">0..*</text>
   <!-- value objects -->
@@ -44,9 +44,9 @@
   <text x="382" y="215" class="m sm vo">«VO» Money (immutable)</text>
   <text x="382" y="233" class="m sm">amount, currency</text>
   <line x1="460" y1="174" x2="460" y2="196" class="ln vo-ln dot"/>
-  <rect x="28" y="272" width="252" height="52" rx="4" class="box vo-box"/>
+  <rect x="28" y="272" width="260" height="52" rx="4" class="box vo-box"/>
   <text x="40" y="292" class="m sm vo">«VO» Address (immutable, no ID)</text>
-  <text x="40" y="311" class="m sm">street, city, postalCode, country</text>
+  <text x="40" y="311" class="m sm">street, city, postal_code, country</text>
   <line x1="154" y1="250" x2="154" y2="272" class="ln vo-ln dot"/>
   <rect x="298" y="272" width="252" height="52" rx="4" class="box vo-box"/>
   <text x="310" y="292" class="m sm vo">«VO» OrderStatus | «VO» Quantity</text>

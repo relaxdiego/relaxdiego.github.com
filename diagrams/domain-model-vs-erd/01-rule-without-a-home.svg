@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" role="img" aria-label="Left, a table-shaped model: PlaceOrderUseCase checks that the order has lines before calling SetStatus, but ImportOrdersUseCase calls SetStatus with no check, and the orders table ends up with a placed order with zero lines. Right, a separate domain model: both use cases call Order.Place, which checks the lines for every caller.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 262" role="img" aria-label="Left, a table-shaped model: PlaceOrderUseCase checks that the order has lines before calling set_status, but ImportOrdersUseCase calls set_status with no check, and the orders table ends up with a placed order with zero lines. Right, a separate domain model: both use cases call Order.place, which checks the lines for every caller.">
   <defs>
     <marker id="c1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-ink"/></marker>
     <marker id="c1b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-bad"/></marker>
@@ -21,8 +21,8 @@
   <line x1="122" y1="141" x2="140" y2="141" class="ln" marker-end="url(#c1)"/>
   <polyline points="312,61 340,61 340,218 314,218" class="ln" marker-end="url(#c1)"/>
   <line x1="227" y1="180" x2="227" y2="198" class="ln bad-ln" marker-end="url(#c1b)"/>
-  <text x="219" y="193" class="m sm bad" text-anchor="end">SetStatus("Placed")</text>
-  <text x="334" y="114" class="m sm" text-anchor="end">SetStatus()</text>
+  <text x="219" y="189" class="m sm bad" text-anchor="end">set_status("Placed")</text>
+  <text x="334" y="114" class="m sm" text-anchor="end">set_status()</text>
   <rect x="92" y="200" width="220" height="46" rx="4" class="box bad-box thick"/>
   <text x="104" y="218" class="m sm">orders: status = Placed</text>
   <text x="104" y="236" class="m sm bad b">order_lines: 0 rows</text>
@@ -41,9 +41,9 @@
   <line x1="516" y1="141" x2="534" y2="141" class="ln" marker-end="url(#c1)"/>
   <polyline points="706,61 734,61 734,218 708,218" class="ln dom-ln" marker-end="url(#c1d)"/>
   <line x1="621" y1="158" x2="621" y2="198" class="ln dom-ln" marker-end="url(#c1d)"/>
-  <text x="629" y="182" class="m sm dom">Place()</text>
-  <text x="728" y="114" class="m sm dom" text-anchor="end">Place()</text>
+  <text x="629" y="182" class="m sm dom">place()</text>
+  <text x="728" y="114" class="m sm dom" text-anchor="end">place()</text>
   <rect x="486" y="200" width="220" height="46" rx="4" class="box dom-box thick"/>
-  <text x="498" y="218" class="m sm b">Order.Place()</text>
+  <text x="498" y="218" class="m sm b">Order.place()</text>
   <text x="498" y="236" class="sm dom">rejects an order with 0 lines</text>
 </svg>

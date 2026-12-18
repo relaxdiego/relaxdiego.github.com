@@ -57,5 +57,5 @@
   <rect x="500" y="200" width="250" height="76" rx="6" class="zone dom-zone"/>
   <text x="512" y="222" class="lbl dom">Why the FK is not enough</text>
   <text x="512" y="244" class="sm">The FK permits zero lines for drafts.</text>
-  <text x="512" y="262" class="sm"><tspan class="m">Order.Place()</tspan> enforces ≥ 1 line (R3).</text>
+  <text x="512" y="262" class="sm"><tspan class="m">Order.place()</tspan> enforces ≥ 1 line (R3).</text>
 </svg>

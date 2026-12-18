@@ -17,12 +17,12 @@ import pathlib
 here = pathlib.Path(__file__).parent
 
 LABELS = {
-    1: "Keys become typed identities: OrderId, CustomerId, and LineId.",
-    2: "SQL types become value objects: OrderStatus, Money, and Quantity.",
+    1: "Keys become typed identities: OrderId, CustomerId, LineId, and ProductId.",
+    2: "SQL types become value objects: OrderStatus, Money, and Quantity; Order gains its currency.",
     3: "Address loses its keys and becomes a value object on Order.",
     4: "version leaves the domain model; SqlOrderAdapter tracks it.",
-    5: "A dashed boundary marks the Order aggregate; Customer moves to its own context.",
-    6: "Setters give way to domain operations; the total is derived by Total().",
+    5: "A dashed boundary marks the Order aggregate; Customer and Product sit in their own contexts.",
+    6: "Setters give way to domain operations; the total is derived by total().",
 }
 
 def kind(fixed_at, s, broken_text, fixed_text):
@@ -34,9 +34,11 @@ def kind(fixed_at, s, broken_text, fixed_text):
 
 def order_rows(s):
     attrs, ops = [], []
-    t, k = kind(1, s, "id PK: UUID", "orderId: OrderId"); attrs.append((t, k, 1 if s < 1 else None))
-    t, k = kind(1, s, "customer_id FK: UUID", "customerId: CustomerId"); attrs.append((t, k, None))
+    t, k = kind(1, s, "id PK: UUID", "order_id: OrderId"); attrs.append((t, k, 1 if s < 1 else None))
+    t, k = kind(1, s, "customer_id FK: UUID", "customer_id: CustomerId"); attrs.append((t, k, None))
     t, k = kind(2, s, "status: VARCHAR(16)", "status: OrderStatus"); attrs.append((t, k, 2 if s < 2 else None))
+    if s >= 2:
+        attrs.append(("currency: Currency", "fix" if s == 2 else "ok", None))
     if s < 6:
         t, k = kind(2, s, "total_amount: DECIMAL", "total: Money"); attrs.append((t, k, None))
     if s < 4:
@@ -44,14 +46,14 @@ def order_rows(s):
     elif s == 4:
         attrs.append(("version: INT", "gone", None))
     if s >= 3:
-        attrs.append(("shippingAddress: Address", "fix" if s == 3 else "ok", None))
+        attrs.append(("shipping_address: Address", "fix" if s == 3 else "ok", None))
     if s < 6:
-        ops = [("+ SetStatus(s: string)", "bad", None),
-               ("+ SetTotal(n: decimal)", "bad", 6),
-               ("+ SetLines(list)", "bad", None)]
+        ops = [("+ set_status(s: string)", "bad", None),
+               ("+ set_total(n: decimal)", "bad", 6),
+               ("+ set_lines(list)", "bad", None)]
     else:
-        ops = [(t, "fix", None) for t in ("+ AddLine(productId, quantity, …)", "+ RemoveLine(lineId)",
-                                          "+ Place()", "+ Cancel()", "+ Total(): Money")]
+        ops = [(t, "fix", None) for t in ("+ add_line(product_id, quantity, …)", "+ remove_line(line_id)",
+                                          "+ place()", "+ cancel()", "+ total(): Money")]
     return attrs, ops
 
 
@@ -102,25 +104,25 @@ def svg(s):
     else:
         k = "fix" if s == 3 else "ok"
         cls = "m sm vo b" if s == 3 else "m sm vo"
-        a, a_bottom, _ = box(370, 20, 200, "«VO» Address", [("street, city,", k, None), ("postalCode, country", k, None)], [], "vo-box", title_cls=cls)
+        a, a_bottom, _ = box(370, 20, 200, "«VO» Address", [("street, city,", k, None), ("postal_code, country", k, None)], [], "vo-box", title_cls=cls)
         parts += a
         parts.append(f'<line x1="310" y1="{66 + 18 * (len(attrs) - 1) - 4}" x2="370" y2="70" class="ln vo-ln dot"/>')
 
     # OrderLine.
     if s < 1:
-        rows = [("order_id FK, line_id PK", "bad", None), ("quantity, unit_amount", "bad", None)]
+        rows = [("order_id FK, line_id PK", "bad", None), ("product_id FK: UUID", "bad", None), ("quantity, unit_amount", "bad", None)]
     elif s < 2:
-        rows = [("lineId: LineId", "fix", None), ("quantity, unit_amount", "bad", None)]
+        rows = [("line_id: LineId", "fix", None), ("product_id: ProductId", "fix", None), ("quantity, unit_amount", "bad", None)]
     else:
         q = "fix" if s == 2 else "ok"
-        rows = [("lineId: LineId", "ok", None), ("quantity: Quantity", q, None), ("unitPrice: Money", q, None)]
-    l_ops = [("+ LineTotal(): Money", "fix", None)] if s >= 6 else []
+        rows = [("line_id: LineId", "ok", None), ("product_id: ProductId", "ok", None), ("quantity: Quantity", q, None), ("unit_price: Money", q, None)]
+    l_ops = [("+ line_total(): Money", "fix", None)] if s >= 6 else []
     note = None if s >= 6 else ("No operations or VOs" if s < 2 else "No operations")
     ol, ol_bottom, _ = box(370, 128, 200, "OrderLine", rows, l_ops, "box", note=note)
     parts += ol
     parts.append('<line x1="310" y1="160" x2="370" y2="160" class="ln mut-ln"/>')
 
-    # Customer: pulled in until step 5, then outside in its own context.
+    # Customer: pulled in until step 5, then outside in its own context, beside Product.
     if s < 5:
         c, c_bottom, _ = box(595, 40, 155, "Customer (pulled in)",
                              [("id PK: UUID", "bad", None), ("email: VARCHAR(255)", "bad", None),
@@ -136,7 +138,11 @@ def svg(s):
                   '<rect x="600" y="52" width="150" height="66" rx="4" class="box dash mut-box"/>',
                   '<text x="675" y="72" text-anchor="middle" class="b">Customer</text>',
                   '<text x="675" y="89" text-anchor="middle" class="sm">Customers context</text>',
-                  f'<text x="675" y="107" text-anchor="middle" class="m sm{hi}">by CustomerId</text>']
+                  f'<text x="675" y="107" text-anchor="middle" class="m sm{hi}">by CustomerId</text>',
+                  '<rect x="600" y="138" width="150" height="66" rx="4" class="box dash mut-box"/>',
+                  '<text x="675" y="158" text-anchor="middle" class="b">Product</text>',
+                  '<text x="675" y="175" text-anchor="middle" class="sm">Catalog context</text>',
+                  f'<text x="675" y="193" text-anchor="middle" class="m sm{hi}">by ProductId</text>']
         bottom = max(o_bottom, ol_bottom) + 30
         width = "2" if s == 5 else "1.5"
         parts.insert(0, f'<rect x="8" y="8" width="576" height="{bottom - 8}" rx="6" class="zone dom-zone dash" style="stroke-width:{width}"/>')
