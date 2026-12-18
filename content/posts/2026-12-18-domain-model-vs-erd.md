@@ -352,3 +352,24 @@ two results are why the models stay apart. Start from the business rules, let
 them shape the aggregate, and design the tables last. When a domain class gains
 a new field, run the checklist again before the database starts to shape the
 model.
+
+## Further reading
+
+- Eric Evans, [*Domain-Driven Design*](https://www.domainlanguage.com/ddd/)
+  (2003). The source of entities, value objects, aggregates, and bounded
+  contexts. His free [*DDD Reference*](https://www.domainlanguage.com/ddd/reference/)
+  summarizes each pattern.
+- Vaughn Vernon,
+  ["Effective Aggregate Design"](https://www.dddcommunity.org/library/vernon_2011/)
+  (2011). A three-part essay on how to model one aggregate, how aggregates
+  relate to each other, and how to find better boundaries.
+- Harry Percival and Bob Gregory,
+  [*Architecture Patterns with Python*](https://www.cosmicpython.com/)
+  (2020), free to read online. Its first chapter,
+  [Domain Modeling](https://www.cosmicpython.com/book/chapter_01_domain_model.html),
+  models how a retailer allocates order lines to stock in plain Python, with
+  entities, value objects, and a domain service, before any database code.
+- Martin Fowler,
+  ["Anemic Domain Model"](https://martinfowler.com/bliki/AnemicDomainModel.html)
+  (2003). Names the table-shaped model from Part 1: classes with getters and
+  setters, and the business logic somewhere else.
