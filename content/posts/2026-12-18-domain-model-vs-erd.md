@@ -7,7 +7,12 @@ description: "A database schema records how data is stored. A domain model decid
 ai_assisted: true
 ---
 
-<p class="lede">A database schema records how data is stored. A domain model decides what the business allows to happen. Let one stand in for the other, and business rules lose their home while every storage change turns into a business change.</p>
+<p class="lede">A database schema records how data is stored while a domain
+model decides what the business allows to happen. Let one stand in for the
+other, and business rules lose their home while every storage change turns into
+a business change.</p>
+
+{{< diagram file="domain-model-vs-erd/00-hybrid-vs-domain.svg" />}}
 
 <p class="part-label">Part 1</p>
 
@@ -19,14 +24,16 @@ model that mirrors their database tables: one class per table, one field per
 column, and a public setter for each. That model works at first. As business
 rules pile up, it fails in two ways.
 
-**Business rules have no single home.** Take the rule that an order needs at
-least one line before it is placed. A table-shaped `Order` has a `status`
-field and a `set_status()` setter, so the rule cannot live on `Order`. It ends
-up in each use case that places orders. In Figure 1, `PlaceOrderUseCase`
-checks the lines before it sets the status, but `ImportOrdersUseCase`, which
-the CLI worker runs, sets the status directly. Nothing stops it, and the
-database stores a placed order with no lines. When the rule lives inside
-`Order.place()` instead, every caller goes through the same check.
+**Business rules have no single home.** Take the rule that an order in an
+ordering system needs at least one line before it is placed. A table-shaped
+`Order` has a `status` field and a raw `set_status()` setter. You can still put
+a check on `Order`, but `Order` cannot enforce it. Any caller can bypass it
+through `set_status()`. In practice, the check moves out into each use case
+that places orders. In Figure 1, `PlaceOrderUseCase` checks the lines before it
+sets the status, but `ImportOrdersUseCase`, which the CLI worker runs, sets the
+status directly. Nothing stops it, and the database stores a placed order with
+no lines. When `set_status()` is gone and the rule lives inside `Order.place()`
+instead, every caller goes through the same check.
 
 {{< diagram file="domain-model-vs-erd/01-rule-without-a-home.svg" id="figure-1" >}}
 **Figure 1.** A rule with no home. On the left, each use case must remember the check, and the one that forgets stores an impossible order. On the right, the rule lives in `Order.place()`, so every caller gets it.
@@ -34,17 +41,17 @@ database stores a placed order with no lines. When the rule lives inside
 
 **Storage changes become business-logic changes.** When the classes are the
 tables, the schema is the model's public interface. Suppose the team moves the
-four `ship_*` columns out of `orders` into a new `order_shipments` table, to
-keep `orders` rows narrow for the busiest queries. In a table-shaped model,
-`Order` loses those fields, a new `OrderShipment` entity appears, and every use
-case and test that reads the address must now load it. Saving an order must
-write two entities. No business rule changed, and no column mapping can hide a
-table split. With separate models, `Order` keeps `shipping_address: Address`,
-and only `SqlOrderAdapter` changes: it joins the two tables on load and writes
-both in one transaction, as Figure 2 shows.
+four `ship_*` columns out of `orders` into a restricted `order_addresses`
+table, so analytics queries can read `orders` without access to customer PII.
+In a table-shaped model, `Order` loses those fields, a new `OrderAddress`
+entity appears, and every use case and test that reads the address must now
+load it. Saving an order must write two entities. No business rule changed, and
+no column mapping can hide a table split. With a separate domain model, `Order`
+keeps `shipping_address: Address`, and only `SqlOrderAdapter` changes: it joins
+the two tables on load and writes both in one transaction, as Figure 2 shows.
 
 {{< diagram file="domain-model-vs-erd/02-schema-change-ripple.svg" id="figure-2" >}}
-**Figure 2.** The same table split in both designs. When the classes are the tables, the change spreads to `Order`, a new `OrderShipment` entity, and every reader of the address. With separate models, it stops at the adapter.
+**Figure 2.** The same table split in both designs. When the classes are the tables, the change spreads to `Order`, a new `OrderAddress` entity, and every reader of the address. With a separate domain model, it stops at the adapter.
 {{< /diagram >}}
 
 Both problems have one fix: keep the domain model and the ERD apart, each in

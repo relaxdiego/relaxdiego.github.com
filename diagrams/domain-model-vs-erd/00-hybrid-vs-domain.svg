@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 334" role="img" aria-label="Left, marked wrong with a red X: Order with id PK UUID, status VARCHAR(16), total_amount DECIMAL, and setters set_status and set_total, linked to Address with address_id PK UUID, order_id FK UUID, and street, city. Right, marked right with a green check: Order with typed order_id, status OrderStatus, shipping_address Address, and operations place and total returning Money, linked to a value object Address with street, city, postal_code, and country.">
+  <!-- left: hybrid model (wrong) -->
+  <rect x="1" y="18" width="364" height="312" rx="6" class="zone"/>
+  <circle cx="183" cy="18" r="14" class="fill-bad"/>
+  <path d="M177.5,12.5 L188.5,23.5 M188.5,12.5 L177.5,23.5" style="stroke:var(--inv);stroke-width:2.5;stroke-linecap:round;fill:none"/>
+  <rect x="53" y="48" width="260" height="142" rx="4" class="box"/>
+  <text x="183" y="68" text-anchor="middle" class="m b">Order</text>
+  <line x1="53" y1="76" x2="313" y2="76" class="ln mut-ln"/>
+  <g class="m sm">
+    <text x="67" y="96">id PK: UUID</text>
+    <text x="67" y="114">status: VARCHAR(16)</text>
+    <text x="67" y="132">total_amount: DECIMAL</text>
+  </g>
+  <line x1="53" y1="144" x2="313" y2="144" class="ln mut-ln"/>
+  <g class="m sm">
+    <text x="67" y="162">+ set_status()</text>
+    <text x="67" y="180">+ set_total()</text>
+  </g>
+  <line x1="183" y1="190" x2="183" y2="220" class="ln mut-ln"/>
+  <rect x="53" y="220" width="260" height="94" rx="4" class="box"/>
+  <text x="183" y="240" text-anchor="middle" class="m b">Address</text>
+  <line x1="53" y1="248" x2="313" y2="248" class="ln mut-ln"/>
+  <g class="m sm">
+    <text x="67" y="267">address_id PK: UUID</text>
+    <text x="67" y="285">order_id FK: UUID</text>
+  </g>
+  <text x="67" y="303" class="m sm mut">street, city, …</text>
+  <!-- right: domain model (right) -->
+  <rect x="395" y="18" width="364" height="312" rx="6" class="zone dom-zone"/>
+  <circle cx="577" cy="18" r="14" class="vo"/>
+  <path d="M570.5,18.5 L575,23 L584,13.5" style="stroke:var(--inv);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;fill:none"/>
+  <rect x="447" y="48" width="260" height="142" rx="4" class="box dom-box thick"/>
+  <rect x="447" y="48" width="260" height="28" rx="4" class="fill-dom"/>
+  <text x="577" y="67" text-anchor="middle" class="m b inv">Order</text>
+  <g class="m sm">
+    <text x="461" y="96">order_id: OrderId</text>
+    <text x="461" y="114">status: OrderStatus</text>
+    <text x="461" y="132">shipping_address: Address</text>
+  </g>
+  <line x1="447" y1="144" x2="707" y2="144" class="ln dom-ln"/>
+  <g class="m sm dom">
+    <text x="461" y="162">+ place()</text>
+    <text x="461" y="180">+ total(): Money</text>
+  </g>
+  <line x1="577" y1="190" x2="577" y2="220" class="ln vo-ln dot"/>
+  <rect x="447" y="220" width="260" height="76" rx="4" class="box vo-box"/>
+  <text x="577" y="239" text-anchor="middle" class="m sm vo">«VO» Address</text>
+  <line x1="447" y1="248" x2="707" y2="248" class="ln vo-ln"/>
+  <g class="m sm">
+    <text x="461" y="267">street, city,</text>
+    <text x="461" y="285">postal_code, country</text>
+  </g>
+</svg>

@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" role="img" aria-label="The same schema change, moving the four ship_* columns out of orders into a new order_shipments table, in both designs. Left: the Order entity loses its four shipping fields and a new OrderShipment entity appears, which forces changes in PlaceOrderUseCase, the save path and tests. Right: only SqlOrderAdapter changes; it joins both tables on load and writes both in one transaction. PlaceOrderUseCase, Order and tests stay the same, and Order keeps shipping_address: Address.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 248" role="img" aria-label="The same schema change, moving the four ship_* columns out of orders into a restricted order_addresses table, in both designs. Left: the Order entity loses its four shipping fields and a new OrderAddress entity appears, which forces changes in PlaceOrderUseCase, the save path and tests. Right: only SqlOrderAdapter changes; it joins both tables on load and writes both in one transaction. PlaceOrderUseCase, Order and tests stay the same, and Order keeps shipping_address: Address.">
   <defs>
     <marker id="c2b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-bad"/></marker>
     <marker id="c2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" class="fill-adp"/></marker>
@@ -7,12 +7,12 @@
   <rect x="1" y="4" width="364" height="240" rx="6" class="zone"/>
   <text x="183" y="28" text-anchor="middle" class="lbl bad">Table-shaped model</text>
   <rect x="40" y="40" width="286" height="28" rx="4" class="box adp-box"/>
-  <text x="183" y="59" text-anchor="middle" class="m sm">ship_* columns → order_shipments</text>
+  <text x="183" y="59" text-anchor="middle" class="m sm">ship_* columns → order_addresses</text>
   <line x1="183" y1="68" x2="183" y2="88" class="ln bad-ln" marker-end="url(#c2b)"/>
   <rect x="40" y="90" width="286" height="58" rx="4" class="box bad-box thick"/>
   <text x="183" y="108" text-anchor="middle" class="b">Order (ORM entity)</text>
   <text x="183" y="125" text-anchor="middle" class="sm bad">loses its four <tspan class="m">ship_*</tspan> fields</text>
-  <text x="183" y="141" text-anchor="middle" class="sm bad">+ new <tspan class="m">OrderShipment</tspan> entity</text>
+  <text x="183" y="141" text-anchor="middle" class="sm bad">+ new <tspan class="m">OrderAddress</tspan> entity</text>
   <line x1="140" y1="148" x2="70" y2="176" class="ln bad-ln" marker-end="url(#c2b)"/>
   <line x1="183" y1="148" x2="183" y2="176" class="ln bad-ln" marker-end="url(#c2b)"/>
   <line x1="226" y1="148" x2="296" y2="176" class="ln bad-ln" marker-end="url(#c2b)"/>
@@ -27,7 +27,7 @@
   <rect x="395" y="4" width="364" height="240" rx="6" class="zone dom-zone"/>
   <text x="577" y="28" text-anchor="middle" class="lbl dom">Separate domain model</text>
   <rect x="434" y="40" width="286" height="28" rx="4" class="box adp-box"/>
-  <text x="577" y="59" text-anchor="middle" class="m sm">ship_* columns → order_shipments</text>
+  <text x="577" y="59" text-anchor="middle" class="m sm">ship_* columns → order_addresses</text>
   <line x1="577" y1="68" x2="577" y2="88" class="ln adp-ln" marker-end="url(#c2a)"/>
   <rect x="434" y="90" width="286" height="58" rx="4" class="box adp-box thick"/>
   <text x="577" y="108" text-anchor="middle" class="m b">SqlOrderAdapter</text>
