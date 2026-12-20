@@ -249,7 +249,7 @@
     },
     "python@3.13.15": {
       "last_modified": "2026-08-12T11:28:58Z",
-      "plugin_version": "0.0.4",
+      "plugin_version": "0.0.5",
       "resolved": "github:NixOS/nixpkgs/044bfe75bfe4c7bbe043dc17b5e42ea823b84a09#python313",
       "source": "devbox-search",
       "version": "3.13.15",
